@@ -1,0 +1,248 @@
+/* The Tide Ledger: stage, room scene, and the room's small animations.
+   The stage is a fixed 1280x720 frame that main.js scales to the window,
+   so the whole room is always in a single frame. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #08131a;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #e8eef2;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(900px 520px at 50% 38%, #14313d 0%, #08131a 68%);
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  flex: none;
+  transform-origin: center center;
+  background: #10222b;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px #274b52;
+}
+
+#room-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px;
+  height: 548px;
+}
+
+#room {
+  display: block;
+  width: 1280px;
+  height: 548px;
+}
+
+#room-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 90% at 50% 42%, transparent 62%, rgba(2, 8, 12, 0.42) 100%);
+}
+
+#hover-label {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translate(-50%, 6px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 19, 26, 0.88);
+  border: 1px solid #c8a15a;
+  color: #ffe9b0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+}
+
+#hover-label.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Hotspots: invisible until hovered or focused, then they answer at once. */
+.hotspot {
+  cursor: pointer;
+  outline: none;
+}
+
+.hotspot rect {
+  fill: rgba(255, 233, 176, 0);
+  stroke: rgba(255, 233, 176, 0);
+  stroke-width: 3;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.hotspot:hover rect,
+.hotspot:focus-visible rect {
+  fill: rgba(255, 233, 176, 0.1);
+  stroke: rgba(255, 233, 176, 0.85);
+  stroke-dasharray: 9 6;
+}
+
+.hotspot:active rect {
+  fill: rgba(255, 233, 176, 0.2);
+}
+
+/* Room state: main.js toggles these classes on #stage as locks open. */
+#drawer-open,
+#safe-interior,
+#safe-door-open-swing,
+#chain-fallen,
+#fitted-crank,
+#door-open-light {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+#drawer-closed,
+#safe-door,
+#door-chain,
+#door-leaf {
+  transition: opacity 420ms ease;
+}
+
+#stage.drawer-open #drawer-open { opacity: 1; }
+#stage.drawer-open #drawer-closed { opacity: 0; }
+#stage.drawer-looted #drawer-contents { opacity: 0; }
+#drawer-contents { transition: opacity 300ms ease; }
+
+#stage.safe-open #safe-interior,
+#stage.safe-open #safe-door-open-swing { opacity: 1; }
+#stage.safe-open #safe-door { opacity: 0; }
+#stage.safe-looted #safe-key-glow { opacity: 0; animation: none; }
+
+#stage.chain-off #chain-fallen { opacity: 1; }
+#stage.chain-off #door-chain { opacity: 0; }
+
+#stage.crank-fitted #fitted-crank { opacity: 1; }
+
+#stage.escaped #door-open-light { opacity: 1; }
+#stage.escaped #door-leaf { opacity: 0; }
+#stage.escaped #exit-sign { fill: #7ee2a0; }
+#stage.door-unlocked #exit-sign { fill: #ffd98a; }
+
+#stage.lamp-off #lamp-halo { opacity: 0.08; }
+#lamp-halo { transition: opacity 300ms ease; }
+
+#safe-key-glow {
+  animation: key-glint 1.8s ease-in-out infinite;
+}
+
+@keyframes key-glint {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+/* Weather and other small life in the room. */
+#rain {
+  animation: rain-fall 0.9s linear infinite;
+}
+
+@keyframes rain-fall {
+  from { transform: translateY(-16px); }
+  to { transform: translateY(16px); }
+}
+
+#lighthouse-beam {
+  transform-origin: 108px 190px;
+  animation: beam-sweep 7s ease-in-out infinite alternate;
+}
+
+@keyframes beam-sweep {
+  from { transform: rotate(-7deg); opacity: 0.12; }
+  to { transform: rotate(9deg); opacity: 0.26; }
+}
+
+#hanging-bulb {
+  transform-origin: 640px 26px;
+  animation: bulb-sway 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes bulb-sway {
+  from { transform: rotate(-1.1deg); }
+  to { transform: rotate(1.1deg); }
+}
+
+.drip {
+  animation: drip-fall 2.6s ease-in infinite;
+}
+
+@keyframes drip-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  18% { opacity: 1; }
+  72% { transform: translateY(58px); opacity: 1; }
+  78%, 100% { transform: translateY(62px); opacity: 0; }
+}
+
+.steam {
+  animation: steam-rise 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes steam-rise {
+  from { opacity: 0.35; transform: translateY(2px); }
+  to { opacity: 0.85; transform: translateY(-3px); }
+}
+
+.cat-tail {
+  transform-origin: 938px 488px;
+  animation: tail-flick 3.4s ease-in-out infinite;
+}
+
+@keyframes tail-flick {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-7deg); }
+  90% { transform: rotate(4deg); }
+}
+
+.cat-z {
+  animation: z-float 3s ease-in-out infinite;
+}
+
+.cat-z-late {
+  animation-delay: 1.2s;
+}
+
+@keyframes z-float {
+  0%, 100% { opacity: 0.35; transform: translateY(3px); }
+  50% { opacity: 0.95; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rain,
+  #lighthouse-beam,
+  #hanging-bulb,
+  .drip,
+  .steam,
+  .cat-tail,
+  .cat-z,
+  #safe-key-glow {
+    animation: none;
+  }
+}

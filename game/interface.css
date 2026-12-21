@@ -1,0 +1,662 @@
+/* The Tide Ledger: top bar, message and inventory bar, lock checklist,
+   and the close-up panels for examining, the keypad, and the rotary dial. */
+
+#topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, #18303a, #10222b);
+  border-bottom: 2px solid #c8a15a;
+}
+
+#title-block h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  letter-spacing: 0.06em;
+  color: #ffe9b0;
+  white-space: nowrap;
+}
+
+#title-block p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fc6d8;
+  white-space: nowrap;
+}
+
+#objective {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 14px;
+  border: 1px solid #35525c;
+  border-radius: 10px;
+  background: rgba(8, 19, 26, 0.55);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+#objective-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c8a15a;
+}
+
+#topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+#timer {
+  min-width: 64px;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #08131a;
+  border: 1px solid #35525c;
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  font-weight: 700;
+  color: #9fc6d8;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#topbar-controls button,
+.panel-close,
+.primary-button {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid #c8a15a;
+  background: #274b52;
+  color: #ffe9b0;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 130ms ease, transform 130ms ease, opacity 130ms ease;
+}
+
+#topbar-controls button:hover:not(:disabled),
+.panel-close:hover,
+.primary-button:hover {
+  background: #33616a;
+}
+
+#topbar-controls button:active:not(:disabled),
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+#hint-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-color: #54666d;
+  color: #9fc6d8;
+}
+
+#hint-button.ready {
+  animation: hint-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 138, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 217, 138, 0.28); }
+}
+
+#bottombar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 108px;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(0deg, #0d1f28, #142e39);
+  border-top: 2px solid #c8a15a;
+}
+
+#message-box {
+  flex: 1.35;
+  min-width: 0;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: rgba(8, 19, 26, 0.62);
+  border: 1px solid #35525c;
+}
+
+#message-speaker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c8a15a;
+}
+
+#message-text {
+  margin: 3px 0 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #f2e9d5;
+}
+
+#inventory,
+#locks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#inventory-label,
+#locks-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c8a15a;
+}
+
+#inventory-slots {
+  display: flex;
+  gap: 8px;
+}
+
+.inventory-slot {
+  width: 62px;
+  height: 62px;
+  padding: 5px 3px 3px;
+  border-radius: 12px;
+  border: 2px dashed #35525c;
+  background: rgba(8, 19, 26, 0.5);
+  color: #9fc6d8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.inventory-slot.filled {
+  border-style: solid;
+  border-color: #8a6a3a;
+  background: linear-gradient(180deg, #274b52, #18303a);
+  color: #ffe9b0;
+}
+
+.inventory-slot.filled:hover {
+  border-color: #ffd98a;
+}
+
+.inventory-slot.selected {
+  border-color: #ffd98a;
+  background: linear-gradient(180deg, #33616a, #1d3a42);
+  box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.3);
+  transform: translateY(-3px);
+}
+
+.inventory-slot svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.inventory-slot.just-found {
+  animation: item-found 0.65s ease;
+}
+
+@keyframes item-found {
+  0% { transform: translateY(10px) scale(0.85); }
+  55% { transform: translateY(-6px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+#lock-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c7d8df;
+  white-space: nowrap;
+}
+
+#lock-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lock-icon {
+  width: 17px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  background: #8a4a34;
+  position: relative;
+}
+
+.lock-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -8px;
+  width: 7px;
+  height: 9px;
+  border: 3px solid #8fa3ab;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+#lock-list li.open {
+  color: #7ee2a0;
+}
+
+#lock-list li.open .lock-icon {
+  background: #3f7a4e;
+}
+
+#lock-list li.open .lock-icon::before {
+  transform: rotate(-28deg);
+  transform-origin: left bottom;
+}
+
+/* Close-up panels. The room stays visible around them, dimmed. */
+#panel-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 11, 16, 0.58);
+  z-index: 5;
+}
+
+#panel-backdrop[hidden] {
+  display: none;
+}
+
+.panel {
+  width: 430px;
+  max-height: 660px;
+  overflow: auto;
+  padding: 24px 28px 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f6ead0, #e3cf9f);
+  color: #2c2114;
+  border: 3px solid #8a6a3a;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: panel-in 220ms ease;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.panel.shake {
+  animation: panel-shake 0.42s ease;
+}
+
+@keyframes panel-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-11px); }
+  45% { transform: translateX(10px); }
+  70% { transform: translateX(-6px); }
+  88% { transform: translateX(4px); }
+}
+
+.panel-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8a3324;
+}
+
+.panel h2 {
+  margin: 5px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 31px;
+  color: #274b52;
+}
+
+.panel-note {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5a4630;
+}
+
+#examine-body {
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+#examine-body p {
+  margin: 0 0 12px;
+}
+
+#examine-body .clue-line {
+  padding: 12px 16px;
+  border-left: 5px solid #8a3324;
+  background: rgba(138, 51, 36, 0.09);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  text-align: center;
+}
+
+#examine-body .big-number {
+  font-size: 30px;
+  font-weight: 800;
+  color: #8a3324;
+  letter-spacing: 0.06em;
+}
+
+.panel .panel-close,
+.panel .primary-button {
+  margin-top: 16px;
+  background: #274b52;
+}
+
+.panel .primary-button {
+  font-size: 16px;
+  padding: 11px 22px;
+}
+
+/* Keypad */
+#keypad-display {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 18px;
+}
+
+#keypad-display span {
+  width: 54px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #16242c;
+  color: #ffd98a;
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+#keypad-display span.empty::after {
+  content: "·";
+  color: #54666d;
+}
+
+#keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 300px;
+  margin: 0 auto;
+}
+
+#keypad-grid button {
+  height: 58px;
+  border-radius: 12px;
+  border: 2px solid #8a6a3a;
+  background: linear-gradient(180deg, #fff6d8, #e8d9ae);
+  color: #274b52;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #8a6a3a;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
+}
+
+#keypad-grid button:hover {
+  background: linear-gradient(180deg, #ffffff, #f2e3bc);
+}
+
+#keypad-grid button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8a6a3a;
+}
+
+#keypad-grid .keypad-wide {
+  font-size: 16px;
+  color: #8a3324;
+}
+
+#keypad-grid .keypad-enter {
+  font-size: 16px;
+  background: linear-gradient(180deg, #3f7a4e, #2e5d3a);
+  border-color: #2e5d3a;
+  color: #eaffef;
+  box-shadow: 0 4px 0 #1e4028;
+}
+
+/* Rotary dial */
+#dial-wrap {
+  position: relative;
+  width: 272px;
+  height: 272px;
+  margin: 4px auto 10px;
+}
+
+#dial-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #31424a 0 34%, #22333b 35% 72%, #16242c 73% 100%);
+  border: 6px solid #54666d;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 0 0 4px #0d1519;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#dial-disc:active {
+  cursor: grabbing;
+}
+
+#dial-numbers {
+  position: absolute;
+  inset: 0;
+}
+
+#dial-numbers span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 24px;
+  margin: -12px 0 0 -17px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #e8d9ae;
+  font-variant-numeric: tabular-nums;
+}
+
+#dial-numbers span.tick {
+  width: 4px;
+  height: 13px;
+  margin: -6px 0 0 -2px;
+  background: #8fa3ab;
+  border-radius: 2px;
+}
+
+/* The pointer is fixed to the panel, never to the disc: the number under
+   it at the top is the number the dial is set to. */
+#dial-pointer {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 0;
+  height: 0;
+  margin-left: -11px;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 24px solid #8a3324;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  z-index: 2;
+  pointer-events: none;
+}
+
+#dial-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px solid #8a6a3a;
+  background: radial-gradient(circle at 38% 32%, #ffe9b0, #c8a15a 62%, #8a6a3a);
+  color: #33241a;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 7px 0 #6b5136, 0 14px 28px rgba(0, 0, 0, 0.4);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+#dial-hub:active {
+  transform: translate(-50%, calc(-50% + 5px));
+  box-shadow: 0 2px 0 #6b5136, 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+#dial-readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5a4630;
+}
+
+#dial-value {
+  min-width: 58px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #16242c;
+  color: #ffd98a;
+  font-size: 27px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#dial-pips {
+  display: inline-flex;
+  gap: 7px;
+}
+
+#dial-pips i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #8a6a3a;
+  background: transparent;
+}
+
+#dial-pips i.set {
+  background: #3f7a4e;
+  border-color: #2e5d3a;
+}
+
+#dial-steps {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+#dial-steps button {
+  width: 66px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid #8a6a3a;
+  background: linear-gradient(180deg, #fff6d8, #e8d9ae);
+  color: #274b52;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #8a6a3a;
+}
+
+#dial-steps button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8a6a3a;
+}
+
+.dial-keys-note {
+  margin-top: 13px;
+  font-size: 13px;
+}
+
+/* Ending */
+#ending-text {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #43331f;
+}
+
+#ending-stats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 4px;
+}
+
+#ending-stats div {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(39, 75, 82, 0.12);
+  border: 1px solid #b39b62;
+}
+
+#ending-stats dt {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a3324;
+}
+
+#ending-stats dd {
+  margin: 3px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #274b52;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Ledger — a harbour archive escape</title>
+<meta name="description" content="One rain-lit harbour archive room, three locks, and a tide chart that has been telling the truth all along.">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="interface.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="The Tide Ledger escape room game">
+
+    <header id="topbar">
+      <div id="title-block">
+        <h1>The Tide Ledger</h1>
+        <p>Harbour Archive &middot; Night Desk &middot; the tide is coming in</p>
+      </div>
+      <div id="objective" role="status">
+        <span id="objective-label">Objective</span>
+        <span id="objective-text">Get out before the tide bell. Start with what the room is showing you.</span>
+      </div>
+      <div id="topbar-controls">
+        <div id="timer" title="Time in the room">00:00</div>
+        <button id="hint-button" type="button" disabled title="A hint arrives once the room has stalled">Hint</button>
+        <button id="sound-button" type="button" aria-pressed="true" title="Toggle sound">Sound on</button>
+        <button id="restart-button" type="button" title="Start the room over">Restart</button>
+      </div>
+    </header>
+
+    <main id="room-wrap">
+      <svg id="room" viewBox="0 0 1280 548" role="img"
+           aria-label="A single harbour archive room: a rain window, a ledger shelf, a framed tide chart, a stopped clock, a desk with a keypad drawer, a wall safe with a rotary dial, a coat stand, and a chained door.">
+        <defs>
+          <linearGradient id="wall-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#274b52"></stop>
+            <stop offset="0.62" stop-color="#1d3a42"></stop>
+            <stop offset="1" stop-color="#162e35"></stop>
+          </linearGradient>
+          <linearGradient id="floor-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a3421"></stop>
+            <stop offset="1" stop-color="#2c1e12"></stop>
+          </linearGradient>
+          <linearGradient id="night-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b1d33"></stop>
+            <stop offset="0.7" stop-color="#12324a"></stop>
+            <stop offset="1" stop-color="#1a4258"></stop>
+          </linearGradient>
+          <linearGradient id="paper-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2e3bc"></stop>
+            <stop offset="1" stop-color="#ddc491"></stop>
+          </linearGradient>
+          <linearGradient id="steel-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5d6d72"></stop>
+            <stop offset="0.5" stop-color="#3c4a4f"></stop>
+            <stop offset="1" stop-color="#2b363b"></stop>
+          </linearGradient>
+          <linearGradient id="door-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5a3d24"></stop>
+            <stop offset="0.5" stop-color="#6f4b2b"></stop>
+            <stop offset="1" stop-color="#4c331d"></stop>
+          </linearGradient>
+          <radialGradient id="lamp-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.85"></stop>
+            <stop offset="0.55" stop-color="#f5b95e" stop-opacity="0.28"></stop>
+            <stop offset="1" stop-color="#f5b95e" stop-opacity="0"></stop>
+          </radialGradient>
+          <linearGradient id="dawn-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9b0"></stop>
+            <stop offset="0.55" stop-color="#f5c877"></stop>
+            <stop offset="1" stop-color="#7fb2c9"></stop>
+          </linearGradient>
+          <radialGradient id="bulb-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffe9b0" stop-opacity="0.7"></stop>
+            <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"></stop>
+          </radialGradient>
+          <clipPath id="window-clip">
+            <path d="M58 322 L58 118 Q58 44 136 44 Q214 44 214 118 L214 322 Z"></path>
+          </clipPath>
+        </defs>
+
+        <!-- walls and floor -->
+        <rect x="0" y="0" width="1280" height="436" fill="url(#wall-gradient)"></rect>
+        <rect x="0" y="338" width="1280" height="98" fill="#18303a"></rect>
+        <rect x="0" y="332" width="1280" height="8" fill="#0f232c"></rect>
+        <g stroke="#122a33" stroke-width="3">
+          <path d="M90 348 v78 M250 348 v78 M410 348 v78 M570 348 v78 M730 348 v78 M890 348 v78 M1050 348 v78 M1210 348 v78"></path>
+        </g>
+        <rect x="0" y="436" width="1280" height="112" fill="url(#floor-gradient)"></rect>
+        <g stroke="#1e130a" stroke-width="2" opacity="0.65">
+          <path d="M0 458 H1280 M0 484 H1280 M0 514 H1280"></path>
+          <path d="M120 436 L60 548 M340 436 L320 548 M560 436 L570 548 M780 436 L820 548 M1000 436 L1070 548 M1180 436 L1270 548"></path>
+        </g>
+        <ellipse cx="620" cy="500" rx="330" ry="40" fill="#6e2f2a"></ellipse>
+        <ellipse cx="620" cy="500" rx="300" ry="33" fill="none" stroke="#c8a15a" stroke-width="3" stroke-dasharray="10 7"></ellipse>
+        <ellipse cx="170" cy="486" rx="96" ry="15" fill="#9fc6d8" opacity="0.16"></ellipse>
+
+        <!-- pipes and hanging bulb -->
+        <path d="M0 26 H1280" stroke="#101f26" stroke-width="10"></path>
+        <path d="M0 22 H1280" stroke="#35525c" stroke-width="3"></path>
+        <g id="hanging-bulb">
+          <path d="M640 26 V64" stroke="#0d1a20" stroke-width="4"></path>
+          <circle cx="640" cy="86" r="58" fill="url(#bulb-glow)"></circle>
+          <circle cx="640" cy="78" r="13" fill="#ffe9b0"></circle>
+          <path d="M628 66 h24 l-4 -10 h-16 Z" fill="#22333b"></path>
+        </g>
+        <g id="pipe-valve">
+          <circle cx="872" cy="26" r="17" fill="none" stroke="#8a4a34" stroke-width="6"></circle>
+          <path d="M872 9 v34 M855 26 h34" stroke="#8a4a34" stroke-width="5"></path>
+        </g>
+
+        <!-- window: rain, sea, lighthouse -->
+        <g id="window-scene">
+          <path d="M46 334 L46 116 Q46 32 136 32 Q226 32 226 116 L226 334 Z" fill="#10222b"></path>
+          <g clip-path="url(#window-clip)">
+            <rect x="58" y="44" width="156" height="278" fill="url(#night-gradient)"></rect>
+            <circle cx="182" cy="84" r="19" fill="#e8eef2"></circle>
+            <circle cx="174" cy="78" r="16" fill="#0e2438" opacity="0.35"></circle>
+            <g fill="#dfeaf2">
+              <circle cx="84" cy="76" r="2"></circle><circle cx="118" cy="60" r="1.6"></circle>
+              <circle cx="150" cy="104" r="1.8"></circle><circle cx="72" cy="132" r="1.5"></circle>
+            </g>
+            <path d="M58 252 Q96 238 130 250 T214 246 V322 H58 Z" fill="#17455c"></path>
+            <path d="M58 268 Q100 256 138 266 T214 262" fill="none" stroke="#7fb2c9" stroke-width="3" opacity="0.7"></path>
+            <path d="M58 292 Q104 280 146 290 T214 286" fill="none" stroke="#5d93ad" stroke-width="3" opacity="0.55"></path>
+            <g id="lighthouse">
+              <path d="M84 252 L94 196 h14 l8 56 Z" fill="#0a1826"></path>
+              <path d="M90 224 h20 M93 206 h16" stroke="#c8553d" stroke-width="6"></path>
+              <rect x="94" y="184" width="14" height="12" fill="#ffd98a"></rect>
+              <path d="M90 184 h22 l-5 -10 h-12 Z" fill="#0a1826"></path>
+            </g>
+            <polygon id="lighthouse-beam" points="108,190 214,150 214,226" fill="#ffe9b0" opacity="0.2"></polygon>
+            <g id="rain" stroke="#b9d6e4" stroke-width="2" opacity="0.55" stroke-linecap="round">
+              <path d="M74 60 l-8 26 M104 44 l-8 26 M138 66 l-8 26 M172 50 l-8 26 M200 78 l-8 26 M86 130 l-8 26 M124 118 l-8 26 M160 140 l-8 26 M196 128 l-8 26 M70 206 l-8 26 M112 196 l-8 26 M150 214 l-8 26 M188 202 l-8 26 M96 272 l-8 26 M142 282 l-8 26 M182 270 l-8 26"></path>
+            </g>
+          </g>
+          <path d="M136 44 V322 M58 150 H214 M58 238 H214" stroke="#10222b" stroke-width="8"></path>
+          <path d="M46 116 Q46 32 136 32 Q226 32 226 116" fill="none" stroke="#3d2c1a" stroke-width="10"></path>
+          <rect x="38" y="330" width="196" height="14" rx="4" fill="#3d2c1a"></rect>
+          <path d="M46 60 q26 90 6 210 l-14 0 q14 -120 -2 -206 Z" fill="#5e2f35" opacity="0.92"></path>
+          <path d="M226 60 q-26 90 -6 210 l14 0 q-14 -120 2 -206 Z" fill="#5e2f35" opacity="0.92"></path>
+          <g id="drip-bucket">
+            <path d="M120 356 q3 12 0 18 q-3 -6 0 -18" fill="#b9d6e4" class="drip"></path>
+            <path d="M104 430 h44 l-6 42 h-32 Z" fill="#54666d"></path>
+            <ellipse cx="126" cy="430" rx="22" ry="5" fill="#7fb2c9"></ellipse>
+            <path d="M104 430 q22 -20 44 0" fill="none" stroke="#39494f" stroke-width="4"></path>
+          </g>
+        </g>
+
+        <!-- ledger shelf: seven ledgers -->
+        <g id="ledger-shelf">
+          <rect x="252" y="66" width="182" height="338" rx="6" fill="#33241a"></rect>
+          <rect x="264" y="78" width="158" height="314" fill="#241812"></rect>
+          <path d="M264 168 H422 M264 272 H422" stroke="#4a3421" stroke-width="10"></path>
+          <g id="shelf-plant">
+            <path d="M292 168 l6 -30 h34 l6 30 Z" fill="#8a4a34"></path>
+            <path d="M315 140 q-26 -34 -44 -30 q14 26 40 34 M315 138 q2 -40 22 -52 q6 30 -16 54 M315 140 q28 -26 48 -18 q-16 22 -44 24" fill="#3f7a4e"></path>
+          </g>
+          <g id="shelf-globe">
+            <circle cx="384" cy="126" r="30" fill="#2e6b7a"></circle>
+            <path d="M362 112 q18 -12 34 2 q-8 16 -28 12 q-12 -4 -6 -14 M376 140 q16 8 30 -2 q-4 14 -20 14 q-12 -2 -10 -12" fill="#c8a15a"></path>
+            <path d="M384 156 v12 M364 168 h40" stroke="#8a6a3a" stroke-width="5"></path>
+          </g>
+          <g id="seven-ledgers" stroke="#160f0a" stroke-width="2">
+            <rect x="276" y="196" width="20" height="76" fill="#7a3b34"></rect>
+            <rect x="298" y="190" width="20" height="82" fill="#2e5d50"></rect>
+            <rect x="320" y="198" width="20" height="74" fill="#31456e"></rect>
+            <rect x="342" y="188" width="20" height="84" fill="#8a6a2a"></rect>
+            <rect x="364" y="194" width="20" height="78" fill="#5e2f4e"></rect>
+            <rect x="386" y="200" width="20" height="72" fill="#3f6b35"></rect>
+            <g transform="rotate(13 414 272)">
+              <rect x="406" y="196" width="20" height="76" fill="#93482e"></rect>
+            </g>
+          </g>
+          <g fill="#e8d9ae" opacity="0.85">
+            <rect x="280" y="212" width="12" height="5"></rect><rect x="302" y="206" width="12" height="5"></rect>
+            <rect x="324" y="214" width="12" height="5"></rect><rect x="346" y="204" width="12" height="5"></rect>
+            <rect x="368" y="210" width="12" height="5"></rect><rect x="390" y="216" width="12" height="5"></rect>
+          </g>
+          <rect x="292" y="150" width="102" height="20" rx="3" fill="#c8a15a"></rect>
+          <text x="343" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#33241a" letter-spacing="3">LEDGERS</text>
+          <g id="shelf-boxes">
+            <rect x="278" y="322" width="62" height="58" fill="#6b5136"></rect>
+            <rect x="278" y="322" width="62" height="12" fill="#543e29"></rect>
+            <rect x="352" y="336" width="58" height="44" fill="#7d6242"></rect>
+            <rect x="352" y="336" width="58" height="10" fill="#634c31"></rect>
+            <text x="309" y="356" text-anchor="middle" font-size="11" fill="#e8d9ae">1919</text>
+            <text x="381" y="366" text-anchor="middle" font-size="11" fill="#e8d9ae">1920</text>
+          </g>
+          <path d="M282 308 h52 M288 300 h44" stroke="#d9c491" stroke-width="7"></path>
+        </g>
+
+        <!-- tide chart: the clue in plain sight -->
+        <g id="tide-chart">
+          <rect x="452" y="48" width="208" height="196" rx="5" fill="#3d2c1a"></rect>
+          <rect x="462" y="58" width="188" height="176" fill="url(#paper-gradient)"></rect>
+          <text x="556" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#274b52" letter-spacing="2">TIDE CHART</text>
+          <text x="556" y="103" text-anchor="middle" font-size="12" fill="#6b5136" letter-spacing="4">HARBOUR &middot; 1923</text>
+          <path d="M474 128 Q500 112 526 128 T578 128 T638 124" fill="none" stroke="#2e6b7a" stroke-width="4"></path>
+          <path d="M474 140 Q500 126 526 140 T578 140 T638 136" fill="none" stroke="#7fb2c9" stroke-width="3"></path>
+          <text x="478" y="168" font-size="14" font-weight="700" fill="#8a3324">LOW WATER</text>
+          <text x="638" y="171" text-anchor="end" font-size="27" font-weight="800" fill="#8a3324">03:18</text>
+          <path d="M474 182 H638" stroke="#b39b62" stroke-width="2"></path>
+          <text x="478" y="206" font-size="13" font-weight="700" fill="#274b52">HIGH WATER</text>
+          <text x="638" y="208" text-anchor="end" font-size="19" font-weight="700" fill="#274b52">09:41</text>
+          <text x="478" y="226" font-size="12" fill="#6b5136">evening high</text>
+          <text x="638" y="228" text-anchor="end" font-size="15" fill="#274b52">22:05</text>
+          <circle cx="556" cy="58" r="5" fill="#8a3324"></circle>
+        </g>
+
+        <!-- stopped clock: eleven -->
+        <g id="stopped-clock">
+          <rect x="700" y="158" width="52" height="92" rx="8" fill="#33241a"></rect>
+          <rect x="708" y="166" width="36" height="76" fill="#1c2f36"></rect>
+          <path d="M726 166 V222" stroke="#c8a15a" stroke-width="3"></path>
+          <circle cx="726" cy="228" r="11" fill="#c8a15a"></circle>
+          <circle cx="726" cy="102" r="58" fill="#33241a"></circle>
+          <circle cx="726" cy="102" r="49" fill="#f2e3bc"></circle>
+          <g font-size="15" font-weight="700" fill="#33241a" text-anchor="middle">
+            <text x="726" y="68">12</text><text x="766" y="108">3</text>
+            <text x="726" y="146">6</text><text x="686" y="108">9</text>
+          </g>
+          <g stroke="#6b5136" stroke-width="3">
+            <path d="M748 64 l4 8 M766 82 l-8 4 M766 122 l-8 -4 M748 140 l4 -8 M704 140 l-4 -8 M686 122 l8 -4 M686 82 l8 4 M704 64 l-4 8"></path>
+          </g>
+          <path d="M726 102 L708 74" stroke="#22333b" stroke-width="7" stroke-linecap="round"></path>
+          <path d="M726 102 L742 66" stroke="#22333b" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="726" cy="102" r="6" fill="#8a3324"></circle>
+          <text x="726" y="128" text-anchor="middle" font-size="10" fill="#6b5136" letter-spacing="2">STOPPED</text>
+        </g>
+
+        <!-- desk with keypad drawer -->
+        <g id="desk">
+          <ellipse cx="618" cy="478" rx="210" ry="18" fill="#000" opacity="0.28"></ellipse>
+          <rect x="446" y="318" width="356" height="22" rx="5" fill="#5a3d24"></rect>
+          <rect x="446" y="318" width="356" height="7" fill="#7a5636"></rect>
+          <rect x="462" y="340" width="20" height="132" fill="#3d2c1a"></rect>
+          <rect x="766" y="340" width="20" height="132" fill="#3d2c1a"></rect>
+          <rect x="482" y="344" width="62" height="112" fill="#4a3421"></rect>
+          <rect x="724" y="344" width="42" height="112" fill="#4a3421"></rect>
+          <g id="desk-lamp">
+            <circle id="lamp-halo" cx="500" cy="252" r="96" fill="url(#lamp-glow)"></circle>
+            <path d="M500 318 v-52" stroke="#22333b" stroke-width="7"></path>
+            <ellipse cx="500" cy="320" rx="30" ry="8" fill="#22333b"></ellipse>
+            <path d="M466 268 L486 224 h34 l16 44 q-36 14 -70 0" fill="#2e5d50"></path>
+            <ellipse cx="501" cy="269" rx="33" ry="8" fill="#ffd98a"></ellipse>
+          </g>
+          <g id="desk-papers">
+            <rect x="556" y="292" width="92" height="30" rx="3" fill="#e8d9ae" transform="rotate(-3 602 307)"></rect>
+            <path d="M566 302 h70 M566 311 h54" stroke="#8a7a52" stroke-width="3"></path>
+            <rect x="640" y="298" width="74" height="24" rx="3" fill="#ddc491" transform="rotate(4 677 310)"></rect>
+            <path d="M650 308 h52" stroke="#8a7a52" stroke-width="3"></path>
+          </g>
+          <g id="desk-mug">
+            <rect x="736" y="292" width="34" height="30" rx="5" fill="#8a3324"></rect>
+            <path d="M770 298 q18 8 0 20" fill="none" stroke="#8a3324" stroke-width="6"></path>
+            <path d="M746 284 q4 -8 0 -14 M758 284 q4 -8 0 -14" stroke="#dfeaf2" stroke-width="3" fill="none" opacity="0.7" class="steam"></path>
+          </g>
+          <circle cx="548" cy="306" r="10" fill="#16242c"></circle>
+          <path d="M548 300 l34 -26" stroke="#e8eef2" stroke-width="4" stroke-linecap="round"></path>
+
+          <g id="drawer-closed">
+            <rect x="556" y="350" width="164" height="84" rx="6" fill="#543e29"></rect>
+            <rect x="566" y="360" width="144" height="64" rx="5" fill="#634c31"></rect>
+            <g id="drawer-keypad-mini">
+              <rect x="676" y="366" width="28" height="52" rx="4" fill="#16242c"></rect>
+              <g fill="#ffd98a">
+                <circle cx="684" cy="376" r="3"></circle><circle cx="692" cy="376" r="3"></circle><circle cx="700" cy="376" r="3"></circle>
+                <circle cx="684" cy="388" r="3"></circle><circle cx="692" cy="388" r="3"></circle><circle cx="700" cy="388" r="3"></circle>
+                <circle cx="684" cy="400" r="3"></circle><circle cx="692" cy="400" r="3"></circle><circle cx="700" cy="400" r="3"></circle>
+                <circle cx="692" cy="412" r="3"></circle>
+              </g>
+            </g>
+            <rect x="592" y="384" width="58" height="12" rx="6" fill="#c8a15a"></rect>
+            <text x="620" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#e8d9ae" letter-spacing="2">NIGHT DESK</text>
+          </g>
+          <g id="drawer-open">
+            <rect x="556" y="350" width="164" height="84" rx="6" fill="#241812"></rect>
+            <rect x="566" y="360" width="144" height="64" rx="5" fill="#17100b"></rect>
+            <path d="M566 424 L586 486 H706 L720 424 Z" fill="#634c31"></path>
+            <path d="M578 424 L592 462 H700 L712 424 Z" fill="#7a5636"></path>
+            <g id="drawer-contents">
+              <rect x="596" y="414" width="58" height="40" rx="3" fill="#f2e3bc" transform="rotate(-5 625 434)"></rect>
+              <path d="M606 426 h38 M606 436 h30" stroke="#8a7a52" stroke-width="3"></path>
+              <g stroke="#e8b95e" stroke-width="8" fill="none" stroke-linecap="round">
+                <path d="M664 452 h28 v-20"></path>
+              </g>
+              <circle cx="692" cy="424" r="9" fill="none" stroke="#e8b95e" stroke-width="6"></circle>
+            </g>
+            <path d="M586 486 H706 L702 458 H590 Z" fill="#543e29"></path>
+            <rect x="618" y="466" width="56" height="11" rx="5" fill="#c8a15a"></rect>
+          </g>
+        </g>
+
+        <!-- wall safe with rotary dial -->
+        <g id="wall-safe">
+          <rect x="824" y="140" width="172" height="204" rx="14" fill="#1c262b"></rect>
+          <g id="safe-interior">
+            <rect x="838" y="154" width="144" height="176" rx="10" fill="#0d1519"></rect>
+            <rect x="838" y="238" width="144" height="8" fill="#2b363b"></rect>
+            <g id="safe-key-glow">
+              <circle cx="910" cy="202" r="34" fill="url(#lamp-glow)"></circle>
+              <g stroke="#e8b95e" stroke-width="8" fill="none" stroke-linecap="round">
+                <circle cx="892" cy="192" r="13"></circle>
+                <path d="M902 202 L934 228 M922 216 v14 M934 228 h-13"></path>
+              </g>
+            </g>
+            <rect x="862" y="262" width="96" height="52" rx="4" fill="#31456e"></rect>
+            <text x="910" y="293" text-anchor="middle" font-size="12" fill="#e8d9ae">FERRY BONDS</text>
+          </g>
+          <g id="safe-door">
+            <rect x="838" y="154" width="144" height="176" rx="10" fill="url(#steel-gradient)"></rect>
+            <rect x="850" y="166" width="120" height="152" rx="8" fill="none" stroke="#16242c" stroke-width="3"></rect>
+            <circle cx="910" cy="224" r="46" fill="#22333b"></circle>
+            <circle cx="910" cy="224" r="38" fill="#31424a"></circle>
+            <g id="safe-dial-face" font-size="13" font-weight="700" fill="#e8d9ae" text-anchor="middle">
+              <text x="910" y="198">0</text><text x="944" y="230">10</text>
+              <text x="910" y="262">20</text><text x="876" y="230">30</text>
+            </g>
+            <g stroke="#c8a15a" stroke-width="3">
+              <path d="M910 188 v10 M946 224 h-10 M910 260 v-10 M874 224 h10"></path>
+            </g>
+            <circle cx="910" cy="224" r="13" fill="#c8a15a"></circle>
+            <path d="M910 224 L910 196" stroke="#e8b95e" stroke-width="5" stroke-linecap="round"></path>
+            <text x="910" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#dfeaf2" letter-spacing="3">HARBOUR SAFE</text>
+            <circle cx="910" cy="300" r="17" fill="none" stroke="#c8a15a" stroke-width="6"></circle>
+            <path d="M910 283 v34 M893 300 h34" stroke="#c8a15a" stroke-width="5"></path>
+          </g>
+          <g id="safe-door-open-swing">
+            <path d="M838 154 L792 182 V356 L838 330 Z" fill="#31424a"></path>
+            <path d="M838 154 L792 182 V356 L838 330 Z" fill="none" stroke="#16242c" stroke-width="3"></path>
+            <circle cx="812" cy="252" r="20" fill="#22333b"></circle>
+            <circle cx="812" cy="252" r="7" fill="#c8a15a"></circle>
+          </g>
+        </g>
+
+        <!-- coat stand -->
+        <g id="coat-stand">
+          <path d="M1032 128 V472" stroke="#33241a" stroke-width="9"></path>
+          <path d="M1000 472 h64 M1032 472 l-26 18 M1032 472 l26 18" stroke="#33241a" stroke-width="8"></path>
+          <path d="M1032 140 q-34 -6 -40 -30 M1032 140 q34 -6 40 -30" fill="none" stroke="#33241a" stroke-width="7"></path>
+          <g id="keeper-coat">
+            <path d="M1002 150 q30 -18 60 0 l14 118 q4 66 -10 96 h-68 q-14 -30 -10 -96 Z" fill="#31456e"></path>
+            <path d="M1032 138 v226" stroke="#22314f" stroke-width="5"></path>
+            <g fill="#c8a15a"><circle cx="1022" cy="196" r="4"></circle><circle cx="1022" cy="232" r="4"></circle><circle cx="1022" cy="268" r="4"></circle></g>
+            <rect x="1038" y="292" width="34" height="38" rx="4" fill="#27395c"></rect>
+            <path d="M1038 292 h34" stroke="#c8a15a" stroke-width="4"></path>
+            <path d="M1006 150 q26 16 52 0 l-8 -22 h-36 Z" fill="#27395c"></path>
+          </g>
+          <g id="umbrella">
+            <path d="M1074 210 q22 60 8 150" fill="none" stroke="#5e2f35" stroke-width="13" stroke-linecap="round"></path>
+            <path d="M1082 360 q-2 24 -20 18" fill="none" stroke="#c8a15a" stroke-width="6"></path>
+          </g>
+        </g>
+
+        <!-- chained harbour door -->
+        <g id="harbour-door">
+          <rect x="1092" y="38" width="168" height="434" rx="8" fill="#241812"></rect>
+          <rect x="1116" y="8" width="120" height="34" rx="6" fill="#16242c"></rect>
+          <text id="exit-sign" x="1176" y="33" text-anchor="middle" font-size="22" font-weight="800" fill="#5d6d72" letter-spacing="6">EXIT</text>
+          <g id="door-leaf">
+            <rect x="1106" y="52" width="140" height="420" fill="url(#door-gradient)"></rect>
+            <g stroke="#3d2a17" stroke-width="4">
+              <path d="M1141 52 V472 M1176 52 V472 M1211 52 V472"></path>
+            </g>
+            <rect x="1106" y="120" width="140" height="20" fill="#2b363b"></rect>
+            <rect x="1106" y="392" width="140" height="20" fill="#2b363b"></rect>
+            <g fill="#c8a15a">
+              <circle cx="1122" cy="130" r="5"></circle><circle cx="1230" cy="130" r="5"></circle>
+              <circle cx="1122" cy="402" r="5"></circle><circle cx="1230" cy="402" r="5"></circle>
+            </g>
+            <circle cx="1176" cy="196" r="42" fill="#22333b"></circle>
+            <circle cx="1176" cy="196" r="33" fill="#12324a"></circle>
+            <circle cx="1192" cy="180" r="10" fill="#e8eef2" opacity="0.9"></circle>
+            <path d="M1148 216 Q1176 204 1204 214" fill="none" stroke="#7fb2c9" stroke-width="4"></path>
+            <g id="door-keyhole">
+              <rect x="1206" y="272" width="30" height="52" rx="8" fill="#c8a15a"></rect>
+              <circle cx="1221" cy="292" r="7" fill="#241812"></circle>
+              <path d="M1217 296 h8 l3 16 h-14 Z" fill="#241812"></path>
+            </g>
+            <circle cx="1196" cy="298" r="11" fill="none" stroke="#22333b" stroke-width="7"></circle>
+          </g>
+          <g id="door-open-light">
+            <rect x="1106" y="52" width="140" height="420" fill="url(#dawn-gradient)"></rect>
+            <circle cx="1196" cy="150" r="27" fill="#fff6d8"></circle>
+            <path d="M1106 318 Q1140 304 1176 316 T1246 310 V472 H1106 Z" fill="#2e6b7a"></path>
+            <path d="M1114 348 Q1150 336 1186 346 T1242 342 M1122 386 Q1158 374 1194 384 T1242 380" fill="none" stroke="#dfeaf2" stroke-width="4" opacity="0.8"></path>
+            <g id="dawn-lighthouse">
+              <path d="M1124 318 L1132 262 h12 l7 56 Z" fill="#274b52"></path>
+              <path d="M1129 292 h17 M1131 276 h14" stroke="#c8553d" stroke-width="6"></path>
+              <rect x="1133" y="250" width="11" height="10" fill="#ffe9b0"></rect>
+            </g>
+            <g fill="none" stroke="#274b52" stroke-width="3" stroke-linecap="round">
+              <path d="M1152 112 q8 -8 16 0 q8 -8 16 0"></path>
+              <path d="M1196 88 q7 -7 14 0 q7 -7 14 0"></path>
+              <path d="M1136 196 q6 -6 12 0 q6 -6 12 0"></path>
+            </g>
+            <path d="M1106 472 L1246 472 L1228 428 H1124 Z" fill="#54666d"></path>
+            <path d="M1124 428 H1228 M1138 450 H1216" stroke="#39494f" stroke-width="4"></path>
+            <path d="M1106 52 L1052 88 V472 H1106 Z" fill="#6f4b2b"></path>
+            <path d="M1106 52 L1052 88 V472 H1106 Z" fill="none" stroke="#3d2a17" stroke-width="4"></path>
+            <circle cx="1082" cy="298" r="10" fill="none" stroke="#22333b" stroke-width="6"></circle>
+          </g>
+          <g id="door-chain">
+            <path d="M1098 252 Q1176 292 1254 246" fill="none" stroke="#39494f" stroke-width="11" stroke-linecap="round"></path>
+            <path d="M1098 252 Q1176 292 1254 246" fill="none" stroke="#8fa3ab" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"></path>
+            <rect x="1158" y="262" width="38" height="34" rx="6" fill="#54666d"></rect>
+            <path d="M1166 262 v-12 a11 11 0 0 1 22 0 v12" fill="none" stroke="#8fa3ab" stroke-width="7"></path>
+            <circle cx="1177" cy="279" r="6" fill="#16242c"></circle>
+          </g>
+          <g id="chain-fallen">
+            <path d="M1108 470 q50 -18 96 0 q30 10 44 -2" fill="none" stroke="#39494f" stroke-width="9" stroke-linecap="round"></path>
+            <path d="M1108 470 q50 -18 96 0 q30 10 44 -2" fill="none" stroke="#8fa3ab" stroke-width="3" stroke-dasharray="11 8"></path>
+          </g>
+          <g id="winch-socket">
+            <rect x="1058" y="300" width="46" height="64" rx="8" fill="#2b363b"></rect>
+            <circle cx="1081" cy="326" r="15" fill="#16242c"></circle>
+            <rect x="1074" y="319" width="14" height="14" fill="#54666d"></rect>
+            <text x="1081" y="358" text-anchor="middle" font-size="10" font-weight="700" fill="#dfeaf2">WINCH</text>
+            <g id="fitted-crank" stroke="#e8b95e" stroke-width="8" fill="none" stroke-linecap="round">
+              <path d="M1081 326 h34 v-24"></path>
+              <circle cx="1115" cy="296" r="8" fill="#33241a" stroke-width="5"></circle>
+            </g>
+          </g>
+          <g id="day-tally" fill="#dfeaf2" opacity="0.75" font-size="13">
+            <text x="1108" y="500">DAY 41</text>
+            <path d="M1168 488 v16 M1178 488 v16 M1188 488 v16 M1198 488 v16 M1164 502 l38 -16" stroke="#dfeaf2" stroke-width="3"></path>
+          </g>
+        </g>
+
+        <!-- sleeping cat -->
+        <g id="archive-cat">
+          <ellipse cx="884" cy="492" rx="62" ry="24" fill="#22333b"></ellipse>
+          <circle cx="838" cy="478" r="22" fill="#22333b"></circle>
+          <path d="M824 462 l-4 -16 16 8 M848 460 l8 -14 8 16" fill="#22333b"></path>
+          <path d="M938 488 q34 -6 30 -30" fill="none" stroke="#22333b" stroke-width="11" stroke-linecap="round" class="cat-tail"></path>
+          <path d="M828 478 q6 5 12 0 M846 478 q6 5 12 0" stroke="#9fc6d8" stroke-width="3" fill="none"></path>
+          <text x="812" y="448" font-size="17" fill="#9fc6d8" class="cat-z">z</text>
+          <text x="796" y="432" font-size="13" fill="#9fc6d8" class="cat-z cat-z-late">z</text>
+        </g>
+
+        <!-- clickable hotspots, drawn last so they take the clicks -->
+        <g id="hotspots">
+          <g class="hotspot" data-hotspot="window" tabindex="0" role="button" aria-label="Examine the window">
+            <rect x="42" y="34" width="188" height="304" rx="18"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="shelf" tabindex="0" role="button" aria-label="Examine the ledger shelf">
+            <rect x="250" y="64" width="186" height="344" rx="10"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="chart" tabindex="0" role="button" aria-label="Read the tide chart">
+            <rect x="450" y="46" width="212" height="200" rx="8"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="clock" tabindex="0" role="button" aria-label="Examine the stopped clock">
+            <rect x="664" y="40" width="124" height="216" rx="14"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="lamp" tabindex="0" role="button" aria-label="Toggle the desk lamp">
+            <rect x="452" y="208" width="100" height="116" rx="14"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="note" tabindex="0" role="button" aria-label="Read the desk note">
+            <rect x="548" y="282" width="156" height="42" rx="8"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="drawer" tabindex="0" role="button" aria-label="Open the keypad desk drawer">
+            <rect x="550" y="344" width="176" height="146" rx="10"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="safe" tabindex="0" role="button" aria-label="Open the rotary dial wall safe">
+            <rect x="820" y="136" width="180" height="212" rx="16"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="coat" tabindex="0" role="button" aria-label="Search the keeper coat">
+            <rect x="982" y="104" width="108" height="372" rx="16"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="winch" tabindex="0" role="button" aria-label="Use the chain winch socket">
+            <rect x="1050" y="292" width="62" height="80" rx="10"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="door" tabindex="0" role="button" aria-label="Try the chained harbour door">
+            <rect x="1102" y="44" width="150" height="432" rx="10"></rect>
+          </g>
+          <g class="hotspot" data-hotspot="cat" tabindex="0" role="button" aria-label="Pet the archive cat">
+            <rect x="806" y="442" width="176" height="72" rx="24"></rect>
+          </g>
+        </g>
+      </svg>
+      <div id="hover-label" aria-hidden="true"></div>
+      <div id="room-vignette" aria-hidden="true"></div>
+    </main>
+
+    <footer id="bottombar">
+      <div id="message-box" role="status" aria-live="polite">
+        <span id="message-speaker">Night keeper</span>
+        <p id="message-text">The door slammed, the chain dropped, and the tide bell is counting. Everything I need is in this room — it usually is.</p>
+      </div>
+      <div id="inventory" aria-label="Inventory">
+        <span id="inventory-label">Inventory</span>
+        <div id="inventory-slots"></div>
+      </div>
+      <div id="locks" aria-label="Locks">
+        <span id="locks-label">Locks</span>
+        <ol id="lock-list">
+          <li id="lock-drawer"><span class="lock-icon" aria-hidden="true"></span>Drawer keypad</li>
+          <li id="lock-safe"><span class="lock-icon" aria-hidden="true"></span>Safe dial</li>
+          <li id="lock-door"><span class="lock-icon" aria-hidden="true"></span>Chained door</li>
+        </ol>
+      </div>
+    </footer>
+
+    <div id="panel-backdrop" hidden>
+      <section id="examine-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="examine-title" hidden>
+        <p class="panel-kicker" id="examine-kicker">Examine</p>
+        <h2 id="examine-title">Tide chart</h2>
+        <div id="examine-body"></div>
+        <button class="panel-close primary-button" type="button" data-close-panel>Back to the room</button>
+      </section>
+
+      <section id="keypad-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="keypad-title" hidden>
+        <p class="panel-kicker">Lock 1 &middot; keypad</p>
+        <h2 id="keypad-title">Night desk drawer</h2>
+        <p class="panel-note">Four digits. The keeper filed by the water, not by the calendar.</p>
+        <div id="keypad-display" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+        <div id="keypad-grid">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="clear" class="keypad-wide">Clear</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="enter" class="keypad-enter">Enter</button>
+        </div>
+        <button class="panel-close" type="button" data-close-panel>Step back</button>
+      </section>
+
+      <section id="dial-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="dial-title" hidden>
+        <p class="panel-kicker">Lock 2 &middot; rotary dial</p>
+        <h2 id="dial-title">Harbour safe</h2>
+        <p class="panel-note">Turn to each number, then press the brass hub to set it. Three numbers, in the log page&rsquo;s order.</p>
+        <div id="dial-wrap">
+          <div id="dial-disc" aria-hidden="true">
+            <div id="dial-numbers"></div>
+          </div>
+          <div id="dial-pointer" aria-hidden="true"></div>
+          <button id="dial-hub" type="button" aria-label="Set this dial number">SET</button>
+        </div>
+        <div id="dial-readout">
+          <span>Dial</span><strong id="dial-value">0</strong>
+          <span id="dial-pips" aria-label="Numbers set"><i></i><i></i><i></i></span>
+        </div>
+        <div id="dial-steps">
+          <button type="button" data-dial-step="-5">&minus;5</button>
+          <button type="button" data-dial-step="-1">&minus;1</button>
+          <button type="button" data-dial-step="1">+1</button>
+          <button type="button" data-dial-step="5">+5</button>
+        </div>
+        <p class="panel-note dial-keys-note">Drag the dial, use the step buttons, or press the arrow keys. Enter sets a number.</p>
+        <button class="panel-close" type="button" data-close-panel>Step back</button>
+      </section>
+
+      <section id="ending-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="ending-title" hidden>
+        <p class="panel-kicker">The chain is down &middot; the key has turned</p>
+        <h2 id="ending-title">Out, before the tide bell</h2>
+        <p id="ending-text">Dawn is coming up over the harbour and the archive cat is already pretending it planned this. The ledger stays dry for one more night.</p>
+        <dl id="ending-stats">
+          <div><dt>Time</dt><dd id="ending-time">00:00</dd></div>
+          <div><dt>Moves</dt><dd id="ending-moves">0</dd></div>
+          <div><dt>Hints</dt><dd id="ending-hints">0</dd></div>
+        </dl>
+        <button id="play-again-button" class="primary-button" type="button">Play the room again</button>
+      </section>
+    </div>
+
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
