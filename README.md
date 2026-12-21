@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/Fangyj123/clockmakers-study-escape-room/rank.svg)
 ![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/Fangyj123/clockmakers-study-escape-room/reward.svg)
 
-An entry for make.fun's [best escape room game](https://make.fun/c/best-escape-room-game-20261221-1600)
+An entry for make.fun's [best escape room game](https://make.fun/bounty/best-escape-room-game-20261221-1600)
 competition on [make.fun](https://make.fun).
 
 One rain-lit harbour archive room, in a single frame, and the tide coming in.
